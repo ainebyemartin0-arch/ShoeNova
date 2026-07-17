@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <div class="shop-container">
+        <aside class="shop-sidebar">
+            <h3>Categories</h3>
+            <ul id="category-filters"><li><a href="javascript:void(0)" class="active" data-filter="">All Products</a></li></ul>
+            <h3>Brands</h3>
+            <ul id="brand-filters"><li><a href="javascript:void(0)" class="active" data-filter="">All Brands</a></li></ul>
+        </aside>
+        <div class="shop-main">
+            <div class="shop-header">
+                <h2>Shop Collection</h2>
+                <select id="sort-by">
+                    <option value="">Sort By</option>
+                    <option value="created_at">Newest</option>
+                    <option value="variants__price">Price: Low to High</option>
+                    <option value="-variants__price">Price: High to Low</option>
+                </select>
+            </div>
+            <div class="product-grid" id="shop-products"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

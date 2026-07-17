@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <div class="account-container">
+        <aside class="account-sidebar">
+            <h3>My Account</h3>
+            <ul>
+                <li><a href="javascript:void(0)" class="active" onclick="switchTab('orders', event)">Orders</a></li>
+                <li><a href="javascript:void(0)" onclick="switchTab('profile', event)">Profile</a></li>
+                <li><a href="javascript:void(0)" onclick="switchTab('addresses', event)">Addresses</a></li>
+                <li><a href="javascript:void(0)" onclick="switchTab('security', event)">Security</a></li>
+                <li><a href="javascript:void(0)" onclick="logoutUser()">Logout</a></li>
+            </ul>
+        </aside>
+        <div class="account-main">
+            <div id="tab-orders" class="tab-content active">
+                <h2>Order History</h2>
+                <div id="orders-container"></div>
+            </div>
+            <div id="tab-profile" class="tab-content" style="display: none;">
+                <h2>Profile Details</h2>
+                <form class="auth-form" onsubmit="updateProfile(event)" style="background: none; padding: 0;">
+                    <div class="form-group"><label>First Name</label><input type="text" id="profile-first-name" required></div>
+                    <div class="form-group"><label>Last Name</label><input type="text" id="profile-last-name" required></div>
+                    <div class="form-group"><label>Phone Number</label><input type="text" id="profile-phone"></div>
+                    <div class="form-group"><label>Email (Cannot be changed)</label><input type="email" id="profile-email" disabled style="opacity: 0.5; cursor: not-allowed;"></div>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+            </div>
+            <div id="tab-addresses" class="tab-content" style="display: none;">
+                <h2>Saved Addresses</h2>
+                <div id="addresses-container" style="margin-bottom: 2rem;"></div>
+                <h3>Add New Address</h3>
+                <form class="auth-form" onsubmit="addNewAddress(event)" style="background: none; padding: 0;">
+                    <div class="form-group">
+                        <label>House / Plot Number & Road</label>
+                        <input type="text" id="addr-street" placeholder="e.g. Plot 45, Kampala Road" required>
+                    </div>
+                    <div style="display: flex; gap: 1rem;">
+                        <div class="form-group" style="flex: 1;">
+                            <label>Town / City</label>
+                            <input type="text" id="addr-city" placeholder="e.g. Kampala" required>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label>District</label>
+                            <input type="text" id="addr-state" placeholder="e.g. Central" required>
+                        </div>
+                    </div>
+                    <input type="hidden" id="addr-zip" value="0000">
+                    <input type="hidden" id="addr-country" value="Uganda">
+                    <button type="submit" class="btn btn-primary">Add Address</button>
+                </form>
+            </div>
+            <div id="tab-security" class="tab-content" style="display: none;">
+                <h2>Change Password</h2>
+                <form class="auth-form" onsubmit="changePassword(event)" style="background: none; padding: 0; max-width: 400px;">
+                    <div class="form-group"><label>Current Password</label><input type="password" id="old-password" required></div>
+                    <div class="form-group"><label>New Password</label><input type="password" id="new-password" required></div>
+                    <div class="form-group"><label>Confirm New Password</label><input type="password" id="confirm-password" required></div>
+                    <button type="submit" class="btn btn-primary">Update Password</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

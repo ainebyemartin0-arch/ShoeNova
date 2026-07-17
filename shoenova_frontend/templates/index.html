@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Elevate Your Style</h1>
+        <p>Discover the latest premium footwear collection. Step into greatness.</p>
+        <a href="/shop" class="btn btn-primary">Shop Now</a>
+    </div>
+</section>
+<div class="container">
+    <section class="section">
+        <h2 class="section-title">Shop by <span>Category</span></h2>
+        <div class="category-grid" id="category-cards"></div>
+    </section>
+    <section class="section" style="padding-top: 0;">
+        <h2 class="section-title">Featured <span>Products</span></h2>
+        <div class="product-grid" id="featured-products"></div>
+    </section>
+    <section class="section" style="padding-top: 0;">
+        <h2 class="section-title">New <span>Arrivals</span></h2>
+        <div class="product-grid" id="new-arrivals"></div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2 class="section-title">Check<span>out</span></h2>
+    <div class="checkout-container">
+        <div style="flex: 2;">
+            <h3>Select Delivery Address</h3>
+            <div id="address-list" class="address-list"></div>
+            
+            <h3>Add New Address</h3>
+            <form class="auth-form" onsubmit="addNewAddress(event)" style="background: var(--gray-900); padding: 1.5rem; border-radius: 8px;">
+                <div class="form-group">
+                    <label>House / Plot Number & Road</label>
+                    <input type="text" id="street" placeholder="e.g. Plot 45, Kampala Road" required>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Town / City</label>
+                        <input type="text" id="city" placeholder="e.g. Kampala" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>District</label>
+                        <input type="text" id="state" placeholder="e.g. Central" required>
+                    </div>
+                </div>
+                <!-- Hidden fields to avoid confusing locals, backend still gets valid data -->
+                <input type="hidden" id="zip_code" value="0000">
+                <input type="hidden" id="country" value="Uganda">
+                <button type="submit" class="btn btn-outline">Save Address</button>
+            </form>
+
+            <h3 style="margin-top: 2rem;">Payment Method</h3>
+            <div class="payment-form">
+                <div class="payment-methods">
+                    <div class="payment-method-card active" onclick="selectPaymentMethod('MTN_MOMO', this)">
+                        <div class="icon-circle mtn-color">M</div><h5>MTN MoMo</h5>
+                    </div>
+                    <div class="payment-method-card" onclick="selectPaymentMethod('AIRTEL_MONEY', this)">
+                        <div class="icon-circle airtel-color">A</div><h5>Airtel Money</h5>
+                    </div>
+                    <div class="payment-method-card" onclick="selectPaymentMethod('COD', this)">
+                        <div class="icon-circle cod-color"><i class="fas fa-money-bill-wave"></i></div><h5>Cash on Delivery</h5>
+                    </div>
+                </div>
+
+                <div id="momo-input" class="payment-input-group">
+                    <label>Mobile Money Phone Number</label>
+                    <input type="tel" id="momo-phone" class="payment-input" placeholder="e.g. 0772 123 456">
+                </div>
+                <div id="cod-input" class="payment-input-group" style="display: none;">
+                    <p style="color: var(--gray-400);">Pay with cash when your order is delivered to your door.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cart-summary" style="flex: 1;">
+            <h3>Order Summary</h3>
+            <div id="checkout-summary"></div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="placeOrder()">Pay Now</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

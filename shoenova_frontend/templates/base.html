@@ -1,0 +1,122 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Custom SVG Favicon (Browser Tab Icon) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z' fill='%23C9A84C'/></svg>">
+    <title>{% block title %}ShoeNova{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="toast-container" id="toast-container"></div>
+
+    <nav class="navbar">
+        <div class="container">
+            <button class="menu-toggle" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+            
+            <!-- Navbar Logo -->
+            <a href="/" class="logo">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z" fill="#C9A84C"/>
+                    <path d="M10 28 Q 20 20 32 24" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none"/>
+                </svg>
+                Shoe<span>Nova</span>
+            </a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/">Home</a></li>
+                <li><a href="/shop">Shop</a></li>
+                <li><a href="/shop?gender=M">Men</a></li>
+                <li><a href="/shop?gender=W">Women</a></li>
+                <li><a href="/shop?gender=K">Kids</a></li>
+                <li><a href="/wishlist">Wishlist</a></li>
+                <li><a href="javascript:void(0)" onclick="logoutUser()" style="display: none;" id="mobile-logout">Logout</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search shoes..." onkeyup="handleSearch(this.value)">
+                    <div class="search-results" id="search-results"></div>
+                </div>
+                <div class="notification-bell">
+                    <a href="javascript:void(0)" class="icon-btn" onclick="toggleNotificationDropdown(event)">
+                        <i class="fas fa-bell"></i>
+                        <span id="notif-count" style="display: none;">0</span>
+                    </a>
+                    <div id="notif-dropdown" class="notif-dropdown" style="display: none;">
+                        <div class="notif-header">Notifications</div>
+                        <div id="notif-list" class="notif-list"></div>
+                    </div>
+                </div>
+                <a href="/account" class="icon-btn" title="My Account"><i class="fas fa-user"></i></a>
+                <a href="/cart" class="icon-btn" title="Cart"><i class="fas fa-shopping-bag"></i><span class="cart-count" style="display: none;">0</span></a>
+                <a href="javascript:void(0)" class="icon-btn" id="nav-logout-btn" title="Logout" onclick="logoutUser()" style="display: none;"><i class="fas fa-sign-out-alt"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <main>{% block content %}{% endblock %}</main>
+
+    <!-- Modern Footer -->
+    <footer class="modern-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <!-- Footer Logo -->
+                    <a href="/" class="logo">
+                        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z" fill="#C9A84C"/>
+                            <path d="M10 28 Q 20 20 32 24" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        </svg>
+                        Shoe<span>Nova</span>
+                    </a>
+                    <p>Premium footwear for the modern generation. Step into greatness with our carefully curated collection of shoes.</p>
+                    <div class="footer-socials">
+                        <a href="javascript:void(0)"><i class="fab fa-facebook-f"></i></a>
+                        <a href="javascript:void(0)"><i class="fab fa-twitter"></i></a>
+                        <a href="javascript:void(0)"><i class="fab fa-instagram"></i></a>
+                        <a href="javascript:void(0)"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="/shop">All Products</a></li>
+                        <li><a href="/shop?gender=M">Men</a></li>
+                        <li><a href="/shop?gender=W">Women</a></li>
+                        <li><a href="/shop?gender=K">Kids</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Account</h4>
+                    <ul>
+                        <li><a href="/account">My Orders</a></li>
+                        <li><a href="/account">Profile</a></li>
+                        <li><a href="/cart">Cart</a></li>
+                        <li><a href="/login">Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+<h4>Newsletter</h4>
+<p>Subscribe to get the latest drops and exclusive offers.</p>
+<form class="newsletter-form" id="newsletter-form">
+<input type="email" id="newsletter-email" class="newsletter-input" placeholder="Enter your email" required>
+<button type="submit" class="newsletter-btn">Join</button>
+</form>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ShoeNova. All Rights Reserved. | Designed & Developed by <strong>AINEBYE MARTIN</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/api.js' %}"></script>
+    <script src="{% static 'js/auth.js' %}"></script>
+    <script src="{% static 'js/cart.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/admin.js' %}"></script>
+</body>
+</html>
