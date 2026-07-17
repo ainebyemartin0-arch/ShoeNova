@@ -58,3 +58,13 @@ class Command(BaseCommand):
             self.stdout.write(self.style.SUCCESS(f'Added {name}'))
 
         self.stdout.write(self.style.SUCCESS('✅ Database seeded successfully!'))
+
+        # Create Superuser automatically
+        from django.contrib.auth import get_user_model
+        User = get_user_model()
+        if not User.objects.filter(email="ainebyemartin0@gmail.com").exists():
+            User.objects.create_superuser(
+                email="ainebyemartin0@gmail.com",
+                password="aine1234"
+            )
+            self.stdout.write(self.style.SUCCESS('✅ Superuser created: ainebyemartin0@gmail.com / aine1234'))
